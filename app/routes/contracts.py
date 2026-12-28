@@ -1,10 +1,10 @@
 from fastapi import APIRouter, UploadFile, File, HTTPException
 import os
-from config import ALLOWED_EXTENSIONS, MAX_FILE_SIZE_MB, UPLOAD_DIR
+from app.config import ALLOWED_EXTENSIONS, MAX_FILE_SIZE_MB, UPLOAD_DIR
 import uuid
-from service.document_parser import extract_text
-from models import Contract
-from database import contracts_collection
+from app.service.document_parser import extract_text
+from app.models import Contract
+from app.database import contracts_collection
 from bson import ObjectId
 from bson.errors import InvalidId
 
