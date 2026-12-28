@@ -5,9 +5,9 @@ from bson import ObjectId
 from bson.errors import InvalidId
 from fastapi import APIRouter, HTTPException
 
-from config import GEMINI_API_KEY
-from database import analysis_collection, contracts_collection
-from service.gemini_analyze import AnalysisServiceError, analyze_contract
+from app.config import GEMINI_API_KEY
+from app.database import analysis_collection, contracts_collection
+from app.service.gemini_analyze import AnalysisServiceError, analyze_contract
 
 
 logger = logging.getLogger(__name__)

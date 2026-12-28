@@ -14,13 +14,13 @@ try:  # Interactions API errors live in their own module in google-genai 3.x.
 except Exception:  # pragma: no cover - older SDKs may not have it
     interaction_errors = None
 
-from config import (
+from app.config import (
     GEMINI_API_KEY,
     GEMINI_MODELS,
     GEMINI_REQUEST_TIMEOUT_SECONDS,
 )
-from models import AnalysisResult, ClauseAnalysis, RiskFlag, RiskLevel
-from service.prompt import CONTRACT_ANALYSIS_PROMPT
+from app.models import AnalysisResult, ClauseAnalysis, RiskFlag, RiskLevel
+from app.service.prompt import CONTRACT_ANALYSIS_PROMPT
 
 
 logger = logging.getLogger(__name__)
