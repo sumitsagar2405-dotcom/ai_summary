@@ -2,7 +2,7 @@ import os
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from database import init_db
+from app.database import init_db
 from routes.contracts import router as contracts_router
 from routes.analysis import router as analysis_router
 
