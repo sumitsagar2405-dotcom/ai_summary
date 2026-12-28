@@ -16,7 +16,7 @@ MAX_FILE_SIZE_MB = 10
 UPLOAD_DIR = str(BASE_DIR / "uploads")
 
 
-GEMINI_API_KEY = (os.getenv("GEMINI_API_KEY") ).strip()
+GEMINI_API_KEY = (os.getenv("GEMINI_API_KEY") or "").strip()
 
 # Models are tried in this order. The first one is the primary model; the rest
 # are fallbacks used when a model is overloaded, retired, or times out.

@@ -1,10 +1,14 @@
+import logging
 import os
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from app.database import init_db
 from app.routes.contracts import router as contracts_router
 from app.routes.analysis import router as analysis_router
+
+logger = logging.getLogger(__name__)
 
 
 app = FastAPI(
@@ -23,6 +27,15 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.exception_handler(Exception)
+async def unhandled_exception_handler(request: Request, exc: Exception):
+    logger.exception("Unhandled error on %s %s", request.method, request.url.path)
+    return JSONResponse(
+        status_code=500,
+        content={"detail": "Internal server error. Please check backend logs."},
+    )
 
 app.include_router(contracts_router)
 app.include_router(analysis_router)

@@ -20,11 +20,14 @@ async def upload_contract(
     file: UploadFile = File(...)
 ):
     """Upload a pdf or text of contracts for analysis"""
-    ext = os.path.splitext(file.filename)[1].lower()
+    filename = file.filename or "contract"
+    ext = os.path.splitext(filename)[1].lower()
     if ext not in ALLOWED_EXTENSIONS:
         raise HTTPException(status_code=400, detail="File type not allowed. Only .pdf and .txt files are allowed.")
 
     content = await file.read()
+    if not content:
+        raise HTTPException(status_code=400, detail="Uploaded file is empty.")
 
     size_mb = len(content)/(1024*1024)
 
@@ -39,14 +42,22 @@ async def upload_contract(
     with open(file_path,"wb") as f:
         f.write(content)
 
-    parsed = extract_text(file_path)
+    try:
+        parsed = extract_text(file_path)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(
+            status_code=422,
+            detail=f"Could not extract text from {filename}: {exc}",
+        ) from exc
 
     contract_id=str(uuid.uuid4())
 
     contract_data = Contract(
         contract_id=contract_id,
         file_name=unipue_name,
-        original_name=file.filename,
+        original_name=filename,
         text_content=parsed["text"] if isinstance(parsed, dict) else parsed,
         page_count=int(parsed["page_count"]) if isinstance(parsed, dict) else 1,
         word_count=int(parsed["word_count"]) if isinstance(parsed, dict) else len(parsed.split()),

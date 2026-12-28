@@ -206,20 +206,18 @@ export const vakeelApi = {
             latencyMs,
           });
         } else {
-          reject(
-            new ApiError(
-              extractErrorMessage(payload, `Upload failed (${xhr.status}).`),
-              xhr.status,
-              payload
-            )
-          );
+          const isHtml = typeof payload === 'string' && payload.trim().startsWith('<');
+          const msg = isHtml
+            ? `Unexpected HTML response (${xhr.status}) from ${API_BASE_URL}. Verify VITE_API_BASE_URL points to your Render backend.`
+            : extractErrorMessage(payload, `Upload failed (${xhr.status}).`);
+          reject(new ApiError(msg, xhr.status, payload));
         }
       };
 
       xhr.onerror = () => {
         reject(
           new ApiError(
-            'Network error while uploading contract. Ensure FastAPI backend is running on port 8000.',
+            `Network error while uploading contract to ${API_BASE_URL}. Verify the backend is awake and VITE_API_BASE_URL / CORS are configured.`,
             0
           )
         );
